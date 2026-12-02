@@ -381,11 +381,15 @@ document.addEventListener('DOMContentLoaded', () => {
       trigger.addEventListener('click', (e) => {
         e.preventDefault();
         const fullSrc = trigger.getAttribute('data-lightbox') || trigger.getAttribute('src');
-        const altText = trigger.getAttribute('data-caption') || trigger.getAttribute('alt') || '';
+        const captionText = trigger.getAttribute('data-caption') || '';
+        const altText = trigger.getAttribute('alt') || '';
         if (fullSrc && lightboxImg) {
           lightboxImg.src = fullSrc;
           lightboxImg.alt = altText;
-          if (lightboxCaption) lightboxCaption.textContent = altText;
+          if (lightboxCaption) {
+            lightboxCaption.textContent = captionText;
+            lightboxCaption.style.display = captionText ? 'block' : 'none';
+          }
           lightboxModal.classList.add('active');
           document.body.style.overflow = 'hidden';
         }
