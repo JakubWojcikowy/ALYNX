@@ -853,6 +853,67 @@ ul {
   line-height: 1.45;
 }
 
+/* --- Lista realizacji (Projekty ze zdjęciami i opisem) --- */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.project-block {
+  background-color: #FFFFFF;
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.project-block:hover {
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-md);
+}
+
+.project-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.project-photo-item {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--gray-border);
+  background-color: #0F172A;
+  aspect-ratio: 1 / 1;
+}
+
+.project-photos-grid.portrait-photos .project-photo-item {
+  aspect-ratio: 3 / 4;
+}
+
+.project-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.project-photo-item:hover img {
+  transform: scale(1.03);
+}
+
+.project-desc {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--gray-border);
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
 /* --- Lightbox Modal (Podgląd zdjęć powiększonych) --- */
 .lightbox-modal {
   position: fixed;
@@ -1248,6 +1309,10 @@ ul {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .project-photos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
 }
 
 /* Telefony komórkowe i małe tablety (<= 768px) */
@@ -1589,6 +1654,16 @@ ul {
     font-size: 1rem;
   }
 
+  .project-block {
+    padding: 18px;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
   /* O nas na telefonie */
   .about-grid {
     gap: 28px;
@@ -1716,5 +1791,9 @@ ul {
 
   .contact-card, .form-card {
     padding: 20px 14px;
+  }
+
+  .project-photos-grid {
+    gap: 10px;
   }
 }
